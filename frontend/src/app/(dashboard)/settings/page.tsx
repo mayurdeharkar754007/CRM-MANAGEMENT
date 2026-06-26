@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -9,17 +9,18 @@ import { Badge } from '@/components/ui/badge';
 import { 
   User, Users, Bell, Shield, Key, Moon, Monitor, Sun, 
   CreditCard, Palette, Globe, CheckCircle2, Copy, 
-  Eye, EyeOff, Plus, MoreVertical, Zap, Check, UploadCloud, 
-  RefreshCcw, Download, TerminalSquare, ArrowRight,
-  Activity, Smartphone, Laptop, ShieldCheck, Mail, Briefcase, MapPin, Map, LineChart, ChevronRight
+  Eye, EyeOff, Plus, MoreVertical, Zap, UploadCloud, 
+  Download, TerminalSquare, ArrowRight,
+  Smartphone, Laptop, ShieldCheck, Mail, Briefcase, MapPin
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function Settings() {
   const [showKey, setShowKey] = useState(false);
   
-  const tabContentVariants: any = {
+  const tabContentVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: { 
       opacity: 1, 
@@ -28,7 +29,7 @@ export default function Settings() {
     }
   };
 
-  const itemVariants: any = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 15, scale: 0.98 },
     visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
   };
@@ -94,7 +95,7 @@ export default function Settings() {
             {/* Bottom Profile Mini Card */}
             <div className="mt-8 pt-4 border-t border-slate-200/50 dark:border-slate-800/50 w-full hidden lg:flex items-center gap-3 px-3">
               <div className="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-800 border border-white dark:border-slate-700 overflow-hidden relative">
-                <img src="/profile.jpg.jpeg" alt="Mayur" className="h-full w-full object-cover" />
+                <Image src="/profile.jpg.jpeg" alt="Mayur" width={40} height={40} className="h-full w-full object-cover" />
                 <div className="absolute bottom-0 right-0 h-2.5 w-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-950"></div>
               </div>
               <div className="flex-1 truncate">
@@ -124,7 +125,7 @@ export default function Settings() {
                     <CardHeader className="pt-0 relative -top-12 pb-2 px-8">
                       <div className="flex items-end gap-6 mb-2">
                         <div className="h-28 w-28 rounded-2xl border-4 border-white dark:border-slate-950 overflow-hidden relative group cursor-pointer flex-shrink-0 shadow-xl bg-slate-900 rotate-[-2deg] hover:rotate-0 transition-transform duration-300">
-                          <img src="/profile.jpg.jpeg" alt="Mayur Deharkar" className="h-full w-full object-cover object-[center_25%]" />
+                          <Image src="/profile.jpg.jpeg" alt="Mayur Deharkar" width={112} height={112} className="h-full w-full object-cover object-[center_25%]" />
                           <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
                             <span className="text-xs font-medium text-white flex flex-col items-center gap-1">
                               <UploadCloud className="h-4 w-4" /> Update
@@ -185,7 +186,7 @@ export default function Settings() {
                           <Label htmlFor="timezone" className="text-xs font-semibold text-slate-500 uppercase tracking-wider ml-1">Timezone</Label>
                           <div className="relative">
                             <Globe className="absolute left-3 top-3 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
-                            <select className="pl-10 h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200 appearance-none shadow-inner transition-all">
+                            <select title="Timezone" aria-label="Timezone" className="pl-10 h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200 appearance-none shadow-inner transition-all">
                               <option>Asia/Kolkata (IST)</option>
                               <option>America/New_York (EST)</option>
                               <option>Europe/London (GMT)</option>
@@ -240,7 +241,7 @@ export default function Settings() {
                         <div className="flex gap-3 items-center">
                           <div className="bg-blue-100 dark:bg-blue-900/30 p-2.5 rounded-xl border border-blue-200 dark:border-blue-800 group-hover:scale-110 transition-transform"><Laptop className="h-4 w-4 text-blue-600 dark:text-blue-400" /></div>
                           <div>
-                            <p className="text-sm font-semibold text-slate-900 dark:text-white">MacBook Pro 16"</p>
+                            <p className="text-sm font-semibold text-slate-900 dark:text-white">MacBook Pro 16&quot;</p>
                             <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5"><MapPin className="h-3 w-3" /> San Francisco, CA</p>
                           </div>
                         </div>
@@ -391,7 +392,7 @@ export default function Settings() {
                               <div className="flex items-center gap-4">
                                 {i === 0 ? (
                                   <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-white dark:border-slate-800 shadow-sm group-hover:scale-105 transition-transform">
-                                    <img src="/profile.jpg.jpeg" alt={user.name} className="h-full w-full object-cover object-[center_25%]" />
+                                    <Image src="/profile.jpg.jpeg" alt={user.name} width={40} height={40} className="h-full w-full object-cover object-[center_25%]" />
                                   </div>
                                 ) : (
                                   <div className="h-10 w-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border-2 border-white dark:border-slate-800 shadow-sm flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
@@ -525,10 +526,10 @@ export default function Settings() {
                       <div className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 text-sm font-mono text-slate-700 dark:text-slate-300 flex items-center justify-between overflow-hidden shadow-inner">
                         <span>{showKey ? 'YOUR_API_KEY_HERE' : 'sk_live_••••••••••••••••••••••••••••••••'}</span>
                         <div className="flex gap-1 ml-4">
-                          <button onClick={() => setShowKey(!showKey)} className="p-1.5 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm rounded-md text-slate-400 transition-all">
+                          <button title="Toggle API Key visibility" aria-label="Toggle API Key visibility" onClick={() => setShowKey(!showKey)} className="p-1.5 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm rounded-md text-slate-400 transition-all">
                             {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                           </button>
-                          <button className="p-1.5 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm rounded-md text-slate-400 transition-all">
+                          <button title="Copy API Key" aria-label="Copy API Key" className="p-1.5 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm rounded-md text-slate-400 transition-all">
                             <Copy className="h-4 w-4" />
                           </button>
                         </div>
@@ -566,7 +567,7 @@ export default function Settings() {
                       <div className="text-sm text-slate-500 font-medium max-w-sm">Receive a daily summary of new leads, tasks, and team activity.</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
-                      <input type="checkbox" className="sr-only peer" defaultChecked />
+                      <input type="checkbox" title="Email Digest" aria-label="Email Digest" className="sr-only peer" defaultChecked />
                       <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-slate-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 shadow-inner"></div>
                     </label>
                   </div>
@@ -576,7 +577,7 @@ export default function Settings() {
                       <div className="text-sm text-slate-500 font-medium max-w-sm">Instant push notifications when a deal is moved to Closed Won.</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
-                      <input type="checkbox" className="sr-only peer" defaultChecked />
+                      <input type="checkbox" title="Deal Won Alerts" aria-label="Deal Won Alerts" className="sr-only peer" defaultChecked />
                       <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-slate-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 shadow-inner"></div>
                     </label>
                   </div>
@@ -586,7 +587,7 @@ export default function Settings() {
                       <div className="text-sm text-slate-500 font-medium max-w-sm">Occasional emails about new features and product updates.</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
-                      <input type="checkbox" className="sr-only peer" />
+                      <input type="checkbox" title="Marketing Updates" aria-label="Marketing Updates" className="sr-only peer" />
                       <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-slate-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 shadow-inner"></div>
                     </label>
                   </div>
